@@ -21,6 +21,8 @@ let currentProducts = [];
 const selectedProducts = new Map();
 const SELECTED_PRODUCTS_STORAGE_KEY = "selectedProductIds";
 
+const workerURL = "https://wonderbot-worker.saorr2.workers.dev/";
+
 /* Conversation history for follow-up questions */
 let conversationHistory = [];
 
@@ -423,28 +425,13 @@ Please create a personalized daily beauty routine. Include:
 3. Any tips for best results
 4. How these products work together to benefit the skin or hair`;
 
-    /* Get the API key from the secrets.js file or environment */
-    const apiKey =
-      typeof OPENAI_API_KEY !== "undefined" ? OPENAI_API_KEY : null;
-
-    if (!apiKey) {
-      chatWindow.innerHTML = "";
-      displayChatMessage(
-        "assistant",
-        'Setup Required: Please add your OpenAI API key to the secrets.js file. Create a secrets.js file in the project root with: const OPENAI_API_KEY = "your-api-key-here";',
-      );
-      return;
-    }
-
-    /* Send request to OpenAI API */
-    const response = await fetch("https://api.openai.com/v1/chat/completions", {
+    /* Send request to Cloudflare Worker (the worker holds the API key) */
+    const response = await fetch(workerURL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: "gpt-4o",
         messages: [
           {
             role: "user",
@@ -529,6 +516,10 @@ chatForm.addEventListener("submit", async (e) => {
     return;
   }
 
+  /* Clear the input field and always record the user's message in chat */
+  chatInput.value = "";
+  displayChatMessage("user", userQuestion);
+
   /* Check if a routine has been generated first */
   if (conversationHistory.length === 0) {
     displayChatMessage(
@@ -546,12 +537,6 @@ chatForm.addEventListener("submit", async (e) => {
     return;
   }
 
-  /* Clear the input field */
-  chatInput.value = "";
-
-  /* Display the user's question in the chat window */
-  displayChatMessage("user", userQuestion);
-
   /* Add user's question to conversation history */
   conversationHistory.push({
     role: "user",
@@ -562,28 +547,13 @@ chatForm.addEventListener("submit", async (e) => {
   const thinkingIndicator = displayThinkingIndicator();
 
   try {
-    /* Get the API key */
-    const apiKey =
-      typeof OPENAI_API_KEY !== "undefined" ? OPENAI_API_KEY : null;
-
-    if (!apiKey) {
-      thinkingIndicator.remove();
-      displayChatMessage(
-        "assistant",
-        "Error: API key not found. Please add your OpenAI API key to secrets.js.",
-      );
-      return;
-    }
-
-    /* Send the full conversation history to OpenAI */
-    const response = await fetch("https://api.openai.com/v1/chat/completions", {
+    /* Send the full conversation history to Cloudflare Worker */
+    const response = await fetch(workerURL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: "gpt-4o",
         messages: conversationHistory,
       }),
     });
