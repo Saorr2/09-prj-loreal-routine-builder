@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>L'Oréal | Smart Routine &amp; Product Advisor</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link
@@ -16,73 +16,177 @@
   </head>
 
   <body>
-    <div class="page-wrapper">
-      <!------- Header / Branding ------->
-      <header class="site-header">
-        <img src="img/loreal-logo.png" alt="L'Oréal Logo" class="logo" />
-        <h1 class="site-title">Smart Routine &amp; Product Advisor</h1>
-      </header>
+    <div class="page-shell">
+      <div class="page-wrapper">
+        <!------- Header / Branding ------->
+        <header class="site-header">
+          <div class="logo-mark">
+            <img src="img/loreal-logo.png" alt="L'Oréal Logo" class="logo" />
+          </div>
+          <div class="header-copy">
+            <p class="eyebrow">Signature beauty, smarter guidance</p>
+            <h1 class="site-title">Smart Routine &amp; Product Advisor</h1>
+            <p class="site-intro">
+              Explore L'Oréal brands through a curated routine builder designed
+              to feel editorial, personal, and elevated.
+            </p>
+          </div>
+        </header>
 
-      <!-- Category Filter -->
-      <div class="search-section">
-        <select id="categoryFilter">
-          <option value="" disabled selected>Choose a Category</option>
-          <option value="cleanser">Cleansers</option>
-          <option value="moisturizer">Moisturizers & Treatments</option>
-          <option value="haircare">Haircare</option>
-          <option value="makeup">Makeup</option>
-          <option value="hair color">Hair Color</option>
-          <option value="hair styling">Hair Styling</option>
-          <option value="men's grooming">Men's Grooming</option>
-          <option value="suncare">Suncare</option>
-          <option value="fragrance">Fragrance</option>
-        </select>
+        <section class="hero-panel" aria-label="Product discovery overview">
+          <div class="hero-copy">
+            <span class="hero-kicker">Powered by the L'Oréal portfolio</span>
+            <h2>Build a routine with confidence and visual clarity.</h2>
+            <p>
+              Filter by category, compare products at a glance, and shape a
+              routine that feels tailored instead of templated.
+            </p>
+          </div>
+
+          <div class="hero-stats" aria-label="Featured benefits">
+            <div>
+              <strong>35</strong>
+              <span>products to explore</span>
+            </div>
+            <div>
+              <strong>8</strong>
+              <span>beauty categories</span>
+            </div>
+            <div>
+              <strong>1</strong>
+              <span>routine, personalized</span>
+            </div>
+          </div>
+        </section>
+
+        <main class="dashboard-layout">
+          <section class="panel panel--products" aria-labelledby="browse-title">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">Browse</p>
+              </div>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="search-section">
+              <label for="categoryFilter" class="visually-hidden"
+                >Choose a category</label
+              >
+              <select id="categoryFilter">
+                <option value="" disabled selected>Choose a Category</option>
+                <option value="cleanser">Cleansers</option>
+                <option value="moisturizer">Moisturizers & Treatments</option>
+                <option value="haircare">Haircare</option>
+                <option value="makeup">Makeup</option>
+                <option value="hair color">Hair Color</option>
+                <option value="hair styling">Hair Styling</option>
+                <option value="men's grooming">Men's Grooming</option>
+                <option value="suncare">Suncare</option>
+                <option value="fragrance">Fragrance</option>
+              </select>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsContainer" class="products-grid"></div>
+          </section>
+
+          <aside class="panel panel--sidebar">
+            <!-- Selected Products -->
+            <section class="selected-products" aria-labelledby="selected-title">
+              <div class="section-heading section-heading--compact">
+                <div>
+                  <p class="section-label">Selected</p>
+                  <h2 id="selected-title">Products in your routine</h2>
+                </div>
+              </div>
+              <div id="selectedProductsList">
+                <div class="empty-panel-message">
+                  Select products from the catalog to build your routine here.
+                </div>
+              </div>
+              <button id="generateRoutine" class="generate-btn">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Routine
+              </button>
+              <button id="clearSelected" class="clear-btn" type="button">
+                <i class="fa-solid fa-trash-can"></i> Clear All
+              </button>
+            </section>
+          </aside>
+
+          <!------- Chat Area ------->
+          <section
+            class="panel panel--chat chatbox"
+            aria-labelledby="chat-title"
+          >
+            <div class="section-heading section-heading--compact">
+              <div>
+                <p class="section-label">Advisor</p>
+                <h2 id="chat-title">Let's build your routine</h2>
+              </div>
+            </div>
+            <div id="chatWindow" class="chat-window">
+              Ask about skin goals, product pairings, or routine order to start
+              the conversation.
+            </div>
+
+            <form id="chatForm" class="chat-form">
+              <label for="userInput" class="visually-hidden">Message</label>
+              <input
+                id="userInput"
+                name="userInput"
+                type="text"
+                placeholder="Ask me about products or routines…"
+                autocomplete="off"
+                required
+              />
+              <button type="submit" id="sendBtn">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span class="visually-hidden">Send</span>
+              </button>
+            </form>
+          </section>
+        </main>
+
+        <!------- Product Description Modal ------->
+        <div
+          id="descriptionModal"
+          class="modal"
+          aria-hidden="true"
+          aria-labelledby="modalTitle"
+        >
+          <div class="modal-backdrop"></div>
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2 id="modalTitle"></h2>
+              <button
+                type="button"
+                class="modal-close"
+                aria-label="Close product details"
+              >
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="modal-body">
+              <div class="modal-details">
+                <p class="modal-brand"></p>
+                <p class="modal-category"></p>
+                <p id="modalDescription" class="modal-description"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!------- Footer Links ------->
+        <footer class="site-footer">
+          <p>&copy; 2025 L'Oréal. All rights reserved.</p>
+          <nav>
+            <!-- These URLs are placeholders -->
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Contact</a>
+          </nav>
+        </footer>
       </div>
-
-      <!-- Products Grid -->
-      <div id="productsContainer" class="products-grid"></div>
-
-      <!-- Selected Products -->
-      <div class="selected-products">
-        <h2>Selected Products</h2>
-        <div id="selectedProductsList"></div>
-        <button id="generateRoutine" class="generate-btn">
-          <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Routine
-        </button>
-      </div>
-
-      <!------- Chat Area ------->
-      <section class="chatbox">
-        <h2>Let's Build Your Routine</h2>
-        <div id="chatWindow" class="chat-window"></div>
-
-        <form id="chatForm" class="chat-form">
-          <label for="userInput" class="visually-hidden">Message</label>
-          <input
-            id="userInput"
-            name="userInput"
-            type="text"
-            placeholder="Ask me about products or routines…"
-            autocomplete="off"
-            required
-          />
-          <button type="submit" id="sendBtn">
-            <i class="fa-solid fa-paper-plane"></i>
-            <span class="visually-hidden">Send</span>
-          </button>
-        </form>
-      </section>
-
-      <!------- Footer Links ------->
-      <footer class="site-footer">
-        <p>&copy; 2025 L'Oréal. All rights reserved.</p>
-        <nav>
-          <!-- These URLs are placeholders -->
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Use</a>
-          <a href="#">Contact</a>
-        </nav>
-      </footer>
     </div>
 
     <!-- secrets.js can be removed when using Cloudflare Workers for API requests -->
